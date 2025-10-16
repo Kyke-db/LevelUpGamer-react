@@ -1,7 +1,9 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import './App.css';
-import Home from './Pages/Home';
+import Home from "./Pages/home";
 import Navbar from './Component/NavBar';
+import Login from "./Pages/Login";
+import Registro from "./Pages/Registro";
 
 function App() {
   return (
@@ -11,7 +13,8 @@ function App() {
         <main className="page-content">
           <Routes>
             <Route path="/" element={<Home />} />
-            {/* Aquí luego puedes agregar más rutas */}
+            <Route path="/Login" element={<Login/>}/>
+            <Route path="/Registro" element={<Registro/>}/>
           </Routes>
         </main>
       </div>
