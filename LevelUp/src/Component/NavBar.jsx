@@ -20,7 +20,8 @@ const Navbar = () => {
         <div className="navbar-logo">LEVEL-UP GAMER</div>
 
         <div className={`navbar-links ${menuOpen ? "active" : ""}`}>
-          <Link to="/" onClick={closeMenu}>Inicio</Link>
+          <Link to="/" onClick={closeMenu}>HOME</Link>
+          <Link to="/login" onClick={closeMenu}>LOGIN</Link>
         </div>
 
         <div className="menu-toggle" onClick={toggleMenu}>

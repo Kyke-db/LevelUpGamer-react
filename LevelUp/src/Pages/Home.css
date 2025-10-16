@@ -1,0 +1,138 @@
+:root {
+  --azul-claro: #6ec1e4;
+  --verde-claro: #8be28b;
+  --gris-fondo: #f5f9fc;
+  --texto: #1a1a1a;
+}
+
+/* --- Reset general --- */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--gris-fondo);
+  color: var(--texto);
+  overflow-x: hidden;
+}
+
+/* --- Hero principal --- */
+.hero {
+  background: linear-gradient(135deg, var(--azul-claro), var(--verde-claro));
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.overlay {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 80px 40px;
+  border-radius: 25px;
+  max-width: 1000px;
+  width: 90%;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  margin-bottom: 40px;
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.cta {
+  background-color: white;
+  color: var(--azul-claro);
+  border: none;
+  padding: 14px 36px;
+  border-radius: 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta:hover {
+  background-color: var(--verde-claro);
+  color: white;
+  transform: scale(1.05);
+}
+
+/* --- Sección de productos --- */
+.features {
+  text-align: center;
+  padding: 80px 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.features h2 {
+  color: var(--azul-claro);
+  font-size: 2.2rem;
+  margin-bottom: 50px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  justify-items: center;
+}
+
+.product-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  width: 100%;
+  max-width: 350px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.product-card h3 {
+  color: var(--verde-claro);
+  margin-top: 20px;
+  font-size: 1.4rem;
+}
+
+/* --- Footer --- */
+.footer {
+  background: var(--azul-claro);
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+  margin-top: 80px;
+  font-size: 0.95rem;
+}
+
+/* --- Responsividad --- */
+@media (min-width: 1600px) {
+  .hero {
+    min-height: 90vh;
+    padding: 160px 20px;
+  }
+
+  .overlay {
+    padding: 100px 60px;
+  }
+}

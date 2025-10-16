@@ -1,42 +1,41 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* Reset general */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* Estructura general */
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f9fc;
+  overflow-x: hidden;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Contenedor principal de toda la app */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Donde se muestran las páginas (debajo del Navbar) */
+.page-content {
+  flex: 1;
+  width: 100%;
+  min-height: calc(100vh - 70px); /* ajusta según el alto del nav */
+  padding-top: 70px; /* evita que el contenido quede debajo del navbar fijo */
+}
+
+/* Responsivo general */
+@media (max-width: 768px) {
+  body {
+    font-size: 0.95rem;
   }
-  to {
-    transform: rotate(360deg);
+
+  .page-content {
+    padding-top: 60px;
   }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
 }

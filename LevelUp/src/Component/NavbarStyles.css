@@ -1,31 +1,43 @@
-
+/* ===================== */
+/* Barra principal        */
+/* ===================== */
 .navbar {
   width: 100%;
+  height: 70px;              /* altura fija */
   background-color: #1f1f1f;
   color: white;
-  position: fixed;
+  position: fixed;           /* navbar siempre visible */
   top: 0;
   left: 0;
   z-index: 1000;
 }
 
-
+/* ===================== */
+/* Contenedor interno     */
+/* ===================== */
 .navbar-container {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
-  justify-content: space-between; 
+  justify-content: space-between; /* logo a la izquierda, links a la derecha */
   align-items: center;
-  padding: 15px 25px;
+  padding: 0 25px;
+  height: 100%;                   /* ocupa toda la altura del navbar */
+  box-sizing: border-box;
 }
 
+/* ===================== */
+/* Logo                   */
+/* ===================== */
 .navbar-logo {
   font-size: 1.3rem;
   font-weight: bold;
   color: #00bfff;
 }
 
-
+/* ===================== */
+/* Links de navegación    */
+/* ===================== */
 .navbar-links {
   display: flex;
   gap: 20px;
@@ -41,9 +53,11 @@
   color: #00bfff;
 }
 
-/* Botón hamburguesa */
+/* ===================== */
+/* Botón hamburguesa       */
+/* ===================== */
 .menu-toggle {
-  display: none;
+  display: none;          /* solo visible en móvil */
   flex-direction: column;
   cursor: pointer;
 }
@@ -56,7 +70,9 @@
   border-radius: 5px;
 }
 
-/* Estilos móviles */
+/* ===================== */
+/* Móvil: Menú desplegable*/
+/* ===================== */
 @media (max-width: 768px) {
   .menu-toggle {
     display: flex;
@@ -64,33 +80,47 @@
 
   .navbar-links {
     position: absolute;
-    top: 100%;
+    top: 70px;            /* justo debajo del navbar */
     left: 0;
     width: 100%;
     flex-direction: column;
     background-color: #1f1f1f;
-    overflow: hidden;
-    max-height: 0;
+    overflow: hidden;     /* oculta el contenido cuando está cerrado */
+    max-height: 0;        /* altura inicial cerrada */
     opacity: 0;
-    transition: all 0.3s ease;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
     z-index: 999;
+    padding: 0;
+    text-align: center;
   }
 
+  /* Menú abierto */
   .navbar-links.active {
-    max-height: 800px;
+    max-height: 100vh;    /* se expande hasta la altura de la pantalla */
     opacity: 1;
     padding: 10px 0;
   }
 
+  /* Links apilados y ocupando todo el ancho */
   .navbar-links a {
     padding: 15px 0;
     text-align: center;
     width: 100%;
+    box-sizing: border-box;
   }
 }
 
-/* Espacio para que el contenido no quede oculto debajo de la barra */
+/* ===================== */
+/* Evita que el contenido quede debajo del navbar */
+/* ===================== */
 body {
-  margin: 100;
-  padding-top: 70px;
+  margin: 0;
+  padding-top: 70px;        /* espacio igual a la altura del navbar */
+  box-sizing: border-box;
+}
+
+/* ===================== */
+/* Opcional: asegura que los contenedores internos respeten el ancho */
+*, *::before, *::after {
+  box-sizing: border-box;
 }

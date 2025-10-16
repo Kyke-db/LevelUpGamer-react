@@ -1,22 +1,43 @@
-import React, { useState } from "react";
+import React from "react";
+import "./Home.css";
 
 function Home() {
-    const [mensaje, setMensaje] = useState("");
-    const validar = () => {
-        setMensaje("Validado correctamente");
-    };
-    return (
-        <>
-            <main>
-                <h1>Titulo del sitio</h1>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    Reprehenderit iure fugiat mollitia saepe cupiditate nisi, deserunt
-                    soluta.
-                </p>
-            </main>
-            <button onClick={validar}>Validar</button>
-            {mensaje && <p role="status">{mensaje}</p>}
-        </>
-    );
+  return (
+    <main className="home">
+      <header className="hero">
+        <div className="overlay">
+          <h1>TU TIENDA DE CONFIANZA</h1>
+          <p>Los mejores periféricos para potenciar tu experiencia gamer.</p>
+          <button className="cta">Explorar Productos</button>
+        </div>
+      </header>
+
+      <section className="features">
+        <h2>Nuestros Destacados</h2>
+        <div className="product-grid">
+          <div className="product-card">
+            <img src="https://via.placeholder.com/200" alt="Teclado" />
+            <h3>Teclado RGB</h3>
+            <p>Precisión y estilo en cada pulsación.</p>
+          </div>
+          <div className="product-card">
+            <img src="https://via.placeholder.com/200" alt="Mouse" />
+            <h3>Mouse Gamer</h3>
+            <p>Velocidad, control y diseño ergonómico.</p>
+          </div>
+          <div className="product-card">
+            <img src="https://via.placeholder.com/200" alt="Audífonos" />
+            <h3>Audífonos Pro</h3>
+            <p>Sonido envolvente para tus partidas.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <p>© 2025 LEVEL-UP GAMER - Todos los derechos reservados</p>
+      </footer>
+    </main>
+  );
 }
+
 export default Home;
