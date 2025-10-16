@@ -1,10 +1,17 @@
+html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
 .login-background {
     height: 100vh;
     width: 100vw;
     display: flex;
     align-items: center; 
     justify-content: center; 
-    background: linear-gradient(150deg, #1c1f24 20%, #4db484 100%);
+    background: linear-gradient(150deg, #1E90FF 20%, #39FF14 100%);
 }
 
 .login-container {
@@ -25,7 +32,7 @@
     font-weight: 700;
     margin-bottom: 2rem;
     color: #1e293b;
-    text-align: center;
+    text-align: left;
 }
 
 .login-form {
@@ -45,6 +52,7 @@
     font-size: 0.95rem; 
     color: #1e293b; 
     font-weight: 500;
+    text-align: left;
 }
 
 .login-input {
@@ -59,13 +67,13 @@
 }
 
 .login-input:focus {
-    border-color: #6366f1;
+    border-color: #4db484;
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
 
 .login-button {
     padding: 0.85rem 1rem;
-    background: #6366f1; 
+    background: #4db484; 
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -78,5 +86,5 @@
 }
 
 .login-button:hover {
-    background: #4f46e5;
+    background: #1c1f24;
 }
