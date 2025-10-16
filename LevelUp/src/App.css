@@ -1,11 +1,11 @@
-/* Reset general */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Estructura general */
+
 html, body, #root {
   width: 100%;
   min-height: 100vh;
@@ -14,22 +14,22 @@ html, body, #root {
   overflow-x: hidden;
 }
 
-/* Contenedor principal de toda la app */
+
 .app-container {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
-/* Donde se muestran las páginas (debajo del Navbar) */
+
 .page-content {
   flex: 1;
   width: 100%;
-  min-height: calc(100vh - 70px); /* ajusta según el alto del nav */
-  padding-top: 70px; /* evita que el contenido quede debajo del navbar fijo */
+  min-height: calc(100vh - 70px); 
+  padding-top: 70px; 
 }
 
-/* Responsivo general */
+
 @media (max-width: 768px) {
   body {
     font-size: 0.95rem;

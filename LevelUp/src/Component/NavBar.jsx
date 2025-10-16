@@ -1,31 +1,30 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useCarrito } from "../Context/CarritoContext"; 
 import "./NavbarStyles.css";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [logueado, setLogueado] = useState(false); // 👈 estado para saber si hay sesión
+  const [logueado, setLogueado] = useState(false);
+  const { carrito } = useCarrito(); 
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Verificar si hay un usuario logueado guardado
     const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
     setLogueado(!!usuarioActivo);
   }, []);
 
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
-
   const cerrarSesion = () => {
-    localStorage.removeItem("usuarioActivo"); // 👈 borra usuario activo
+    localStorage.removeItem("usuarioActivo");
     setLogueado(false);
-    navigate("/login"); // redirige al login
+    navigate("/login");
   };
+
+  const toggleMenu = () => setMenuOpen(!menuOpen);
+  const closeMenu = () => setMenuOpen(false);
+
+  
+  const cantidadCarrito = carrito.reduce((acc, item) => acc + item.cantidad, 0);
 
   return (
     <nav className="navbar">
@@ -34,9 +33,22 @@ const Navbar = () => {
 
         <div className={`navbar-links ${menuOpen ? "active" : ""}`}>
           <Link to="/" onClick={closeMenu}>HOME</Link>
+          <Link to="/Productos" onClick={closeMenu}>PRODUCTOS</Link>
+
+          {logueado && (
+            <button
+              className="carrito-btn"
+              onClick={() => navigate("/Carrito")}
+            >
+              🛒
+              {cantidadCarrito > 0 && (
+                <span className="carrito-count">{cantidadCarrito}</span>
+              )}
+            </button>
+          )}
 
           {!logueado ? (
-            <Link to="/login" onClick={closeMenu}>LOGIN</Link>
+            <Link to="/Login" onClick={closeMenu}>LOGIN</Link>
           ) : (
             <button className="logout-btn" onClick={cerrarSesion}>
               CERRAR SESIÓN

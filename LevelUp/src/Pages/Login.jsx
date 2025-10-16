@@ -1,15 +1,34 @@
 import React, { useState } from 'react';
 import './Login.css';
-import { Link } from 'react-router-dom'; 
+import { Link, useNavigate } from 'react-router-dom';
 
 function Login() {
-  const [email, setEmail] = useState();
-  const [password, setPassword] = useState();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [mensaje, setMensaje] = useState('');
+  const navigate = useNavigate();
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    localStorage.setItem("usuarioActivo", JSON.stringify({ email }));
-    window.location.href = "/"; 
+
+    const usuariosGuardados = JSON.parse(localStorage.getItem('usuarios')) || [];
+
+    const usuarioEncontrado = usuariosGuardados.find(
+      (u) => u.email === email && u.password === password
+    );
+
+    if (usuarioEncontrado) {
+      
+      usuarioEncontrado.descuento = Number(usuarioEncontrado.descuento) || 0;
+
+      
+      localStorage.setItem('usuarioActivo', JSON.stringify(usuarioEncontrado));
+
+      
+      navigate('/');
+    } else {
+      setMensaje(' Correo o contraseña incorrectos.');
+    }
   };
 
   return (
@@ -20,29 +39,36 @@ function Login() {
           <div>
             <label className='login-label'>Correo:</label>
             <input
-              type="email" className='login-input'
+              type="email"
+              className='login-input'
               value={email}
-              onChange={e => setEmail(e.target.value)}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
+
           <div>
             <label className='login-label'>Contraseña:</label>
             <input
-              type="password" className='login-input'
+              type="password"
+              className='login-input'
               value={password}
-              onChange={e => setPassword(e.target.value)}
+              onChange={(e) => setPassword(e.target.value)}
               required
             />
           </div>
-          <button className="login-button">Login</button>
+
+          <button className="login-button" type="submit">Login</button>
+
+          {mensaje && <p className="login-mensaje">{mensaje}</p>}
+
           <div>
-            <span>No tienes una cuenta? </span>
-            <Link to="/Registro" className="login-link">Registrar</Link> 
+            <span>¿No tienes una cuenta? </span>
+            <Link to="/Registro" className="login-link">Registrar</Link>
           </div>
         </form>
       </div>
-  </div>
+    </div>
   );
 }
 

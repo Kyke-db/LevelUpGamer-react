@@ -1,11 +1,11 @@
 :root {
-  --azul-claro: #6ec1e4;
-  --verde-claro: #8be28b;
-  --gris-fondo: #f5f9fc;
+  --azul-claro: #39FF14;
+  --verde-claro: #1E90FF;
+  --gris-fondo: #0000;
   --texto: #1a1a1a;
 }
 
-/* --- Reset general --- */
+
 body, html {
   margin: 0;
   padding: 0;
@@ -16,7 +16,7 @@ body, html {
   overflow-x: hidden;
 }
 
-/* --- Hero principal --- */
+
 .hero {
   background: linear-gradient(135deg, var(--azul-claro), var(--verde-claro));
   color: white;
@@ -67,7 +67,7 @@ body, html {
   transform: scale(1.05);
 }
 
-/* --- Sección de productos --- */
+
 .features {
   text-align: center;
   padding: 80px 5%;
@@ -115,17 +115,17 @@ body, html {
   font-size: 1.4rem;
 }
 
-/* --- Footer --- */
+
 .footer {
   background: var(--azul-claro);
-  color: white;
+  color: rgb(255, 255, 255);
   text-align: center;
   padding: 20px 10px;
   margin-top: 80px;
   font-size: 0.95rem;
 }
 
-/* --- Responsividad --- */
+
 @media (min-width: 1600px) {
   .hero {
     min-height: 90vh;

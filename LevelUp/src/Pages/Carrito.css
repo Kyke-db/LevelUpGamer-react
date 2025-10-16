@@ -1,0 +1,36 @@
+.carrito-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #1c1c1c;
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.carrito-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.carrito-tabla th, .carrito-tabla td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #444;
+}
+
+.eliminar-boton {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.carrito-totales {
+  margin-top: 20px;
+  text-align: right;
+  font-size: 18px;
+}

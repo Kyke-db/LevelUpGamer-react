@@ -1,30 +1,32 @@
 import React, { useState } from 'react';
-import './Login.css'; // Usa el mismo estilo que tu login
-import Login from './Login';
+import './Login.css';
 import { Link } from 'react-router-dom';
-
 
 function Registro() {
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmarPassword, setConfirmarPassword] = useState('');
+  const [esMayor, setEsMayor] = useState(false); 
   const [mensaje, setMensaje] = useState('');
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    // Validar contraseñas
-    if (password !== confirmarPassword) {
-      setMensaje('❌ Las contraseñas no coinciden.');
+  
+    if (!esMayor) {
+      setMensaje(' Debes confirmar que eres mayor de 18 años para registrarte.');
       return;
     }
 
-    // Verificar correo DUOC
-    const esDuoc = email.toLowerCase().endsWith('@duocuc.cl');
-    const descuento = esDuoc ? 20 : 0;
+    if (password !== confirmarPassword) {
+      setMensaje(' Las contraseñas no coinciden.');
+      return;
+    }
 
-    // Crear objeto usuario
+    const esDuoc = email.toLowerCase().endsWith('@duocuc.cl');
+    const descuento = esDuoc ? 0.2 : 0;
+
     const nuevoUsuario = {
       nombre,
       email,
@@ -32,19 +34,18 @@ function Registro() {
       descuento
     };
 
-    // Guardar en localStorage
     const usuariosGuardados = JSON.parse(localStorage.getItem('usuarios')) || [];
     usuariosGuardados.push(nuevoUsuario);
     localStorage.setItem('usuarios', JSON.stringify(usuariosGuardados));
 
-    // Mensaje de confirmación
-    setMensaje(`✅ Registro exitoso${esDuoc ? ' (20% de descuento aplicado)' : ''}`);
+    setMensaje(` Registro exitoso${esDuoc ? ' (20% de descuento aplicado)' : ''}`);
 
-    // Limpiar campos
+   
     setNombre('');
     setEmail('');
     setPassword('');
     setConfirmarPassword('');
+    setEsMayor(false);
   };
 
   return (
@@ -62,6 +63,7 @@ function Registro() {
               required
             />
           </div>
+
           <div>
             <label className='login-label'>Correo:</label>
             <input
@@ -72,6 +74,7 @@ function Registro() {
               required
             />
           </div>
+
           <div>
             <label className='login-label'>Contraseña:</label>
             <input
@@ -82,6 +85,7 @@ function Registro() {
               required
             />
           </div>
+
           <div>
             <label className='login-label'>Confirmar Contraseña:</label>
             <input
@@ -93,13 +97,28 @@ function Registro() {
             />
           </div>
 
-          <button className="login-button">Registrar</button>
+        
+          <div className="checkbox-container">
+            <input
+              type="checkbox"
+              id="mayorEdad"
+              checked={esMayor}
+              onChange={() => setEsMayor(!esMayor)}
+            />
+            <label htmlFor="mayorEdad" className="login-label">
+               <span> <b>Confirmo que soy mayor de 18 años</b> </span>
+            </label>
+          </div>
+
+          <button className="login-button" type="submit">
+            Registrar
+          </button>
 
           {mensaje && <p className='login-mensaje'>{mensaje}</p>}
 
           <div>
             <span>¿Ya tienes una cuenta? </span>
-            <Link to="/Login" className="login-link">Iniciar Sesíon</Link> {/* 👈 usa Link */}
+            <Link to="/Login" className="login-link">Iniciar Sesión</Link>
           </div>
         </form>
       </div>
@@ -108,3 +127,4 @@ function Registro() {
 }
 
 export default Registro;
+

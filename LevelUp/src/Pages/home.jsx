@@ -1,14 +1,23 @@
 import React from "react";
 import "./Home.css";
+import { useNavigate } from "react-router-dom"; 
 
 function Home() {
+  const navigate = useNavigate(); 
+
+  const irAProductos = () => {
+    navigate("/productos");
+  };
+
   return (
     <main className="home">
       <header className="hero">
         <div className="overlay">
           <h1>TU TIENDA DE CONFIANZA</h1>
           <p>Los mejores periféricos para potenciar tu experiencia gamer.</p>
-          <button className="cta">Explorar Productos</button>
+          <button onClick={irAProductos} className="cta">
+            Explorar Productos
+          </button>
         </div>
       </header>
 

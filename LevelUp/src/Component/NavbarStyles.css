@@ -1,126 +1,148 @@
-/* ===================== */
-/* Barra principal        */
-/* ===================== */
+
 .navbar {
   width: 100%;
-  height: 70px;              /* altura fija */
+  height: 70px;
   background-color: #1f1f1f;
   color: white;
-  position: fixed;           /* navbar siempre visible */
+  position: fixed;
   top: 0;
   left: 0;
   z-index: 1000;
+  transition: background 0.3s ease;
+  display: flex;
+  align-items: center;
 }
 
-/* ===================== */
-/* Contenedor interno     */
-/* ===================== */
+
 .navbar-container {
   max-width: 1200px;
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between; /* logo a la izquierda, links a la derecha */
-  align-items: center;
   padding: 0 25px;
-  height: 100%;                   /* ocupa toda la altura del navbar */
-  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-/* ===================== */
-/* Logo                   */
-/* ===================== */
+
 .navbar-logo {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   font-weight: bold;
   color: #00bfff;
+  text-decoration: none;
+  letter-spacing: 1px;
 }
 
-/* ===================== */
-/* Links de navegación    */
-/* ===================== */
+
 .navbar-links {
   display: flex;
-  gap: 20px;
+  gap: 25px;
+  align-items: center;
+  transition: all 0.4s ease;
 }
 
 .navbar-links a {
   color: white;
   text-decoration: none;
-  transition: color 0.2s ease;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.3s ease, transform 0.2s ease;
 }
 
 .navbar-links a:hover {
   color: #00bfff;
+  transform: scale(1.05);
 }
 
-/* ===================== */
-/* Botón hamburguesa       */
-/* ===================== */
+
 .menu-toggle {
-  display: none;          /* solo visible en móvil */
+  display: none;
   flex-direction: column;
   cursor: pointer;
+  gap: 5px;
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
 }
 
 .bar {
   height: 3px;
-  width: 25px;
+  width: 26px;
   background: white;
-  margin: 4px 0;
   border-radius: 5px;
 }
 
-/* ===================== */
-/* Móvil: Menú desplegable*/
-/* ===================== */
-@media (max-width: 768px) {
-  .menu-toggle {
-    display: flex;
-  }
 
+@media (max-width: 900px) {
   .navbar-links {
     position: absolute;
-    top: 70px;            /* justo debajo del navbar */
+    top: 70px;
     left: 0;
     width: 100%;
     flex-direction: column;
     background-color: #1f1f1f;
-    overflow: hidden;     /* oculta el contenido cuando está cerrado */
-    max-height: 0;        /* altura inicial cerrada */
+    overflow: hidden;
+    max-height: 0;
     opacity: 0;
-    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
-    z-index: 999;
-    padding: 0;
+    transition: max-height 0.5s ease, opacity 0.4s ease;
     text-align: center;
   }
 
-  /* Menú abierto */
   .navbar-links.active {
-    max-height: 100vh;    /* se expande hasta la altura de la pantalla */
+    max-height: 100vh;
     opacity: 1;
-    padding: 10px 0;
+    padding: 15px 0;
   }
 
-  /* Links apilados y ocupando todo el ancho */
   .navbar-links a {
-    padding: 15px 0;
-    text-align: center;
+    padding: 14px 0;
     width: 100%;
-    box-sizing: border-box;
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .menu-toggle {
+    display: flex;
   }
 }
 
-/* ===================== */
-/* Evita que el contenido quede debajo del navbar */
-/* ===================== */
+
 body {
   margin: 0;
-  padding-top: 70px;        /* espacio igual a la altura del navbar */
+  padding-top: 70px;
   box-sizing: border-box;
 }
 
-/* ===================== */
-/* Opcional: asegura que los contenedores internos respeten el ancho */
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+
+.carrito-btn {
+  position: relative;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+.carrito-btn:hover {
+  transform: scale(1.1);
+  transition: 0.2s;
+}
+
+.carrito-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background-color: #ff4757;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 7px;
+  font-size: 12px;
+  font-weight: bold;
 }
