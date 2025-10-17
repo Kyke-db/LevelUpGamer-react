@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './Login.css';
 import { Link, useNavigate } from 'react-router-dom';
+import { useUsuario } from '../Context/useUsuario';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -8,9 +9,10 @@ function Login() {
   const [mensaje, setMensaje] = useState('');
   const navigate = useNavigate();
 
+  const { iniciarSesion } = useUsuario();
+
   const handleSubmit = (event) => {
     event.preventDefault();
-
     const usuariosGuardados = JSON.parse(localStorage.getItem('usuarios')) || [];
 
     const usuarioEncontrado = usuariosGuardados.find(
@@ -18,40 +20,36 @@ function Login() {
     );
 
     if (usuarioEncontrado) {
-      
       usuarioEncontrado.descuento = Number(usuarioEncontrado.descuento) || 0;
-
-      
-      localStorage.setItem('usuarioActivo', JSON.stringify(usuarioEncontrado));
-
-      
+      iniciarSesion(usuarioEncontrado);
       navigate('/');
     } else {
-      setMensaje(' Correo o contraseña incorrectos.');
+      setMensaje('Correo o contraseña incorrectos.');
     }
   };
 
   return (
     <div className="login-background">
       <div className="login-container">
-        <h2>Login</h2>
+        <h2 className="login-title">Login</h2>
+
         <form onSubmit={handleSubmit} className="login-form">
-          <div>
-            <label className='login-label'>Correo:</label>
+          <div className="login-group">
+            <label className="login-label">Correo:</label>
             <input
               type="email"
-              className='login-input'
+              className="login-input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
 
-          <div>
-            <label className='login-label'>Contraseña:</label>
+          <div className="login-group">
+            <label className="login-label">Contraseña:</label>
             <input
               type="password"
-              className='login-input'
+              className="login-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -62,7 +60,7 @@ function Login() {
 
           {mensaje && <p className="login-mensaje">{mensaje}</p>}
 
-          <div>
+          <div className="login-register">
             <span>¿No tienes una cuenta? </span>
             <Link to="/Registro" className="login-link">Registrar</Link>
           </div>

@@ -10,7 +10,7 @@ html, body, #root {
   width: 100%;
   min-height: 100vh;
   font-family: "Poppins", sans-serif;
-  background-color: #f5f9fc;
+  background-color: #000000;
   overflow-x: hidden;
 }
 

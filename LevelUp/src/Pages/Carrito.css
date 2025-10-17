@@ -1,36 +1,115 @@
+/* 🎮 ESTILO CARRITO LEVEL-UP GAMER */
 .carrito-container {
-  max-width: 800px;
-  margin: 40px auto;
-  padding: 20px;
-  background: #1c1c1c;
-  color: white;
-  border-radius: 12px;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px;
+  background: #000;
+  color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(30, 144, 255, 0.25);
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, #1E90FF, #39FF14) 1;
+  font-family: "Roboto", sans-serif;
+  transition: box-shadow 0.4s ease;
 }
 
+.carrito-container:hover {
+  box-shadow: 0 0 30px rgba(57, 255, 20, 0.3);
+}
+
+.carrito-container h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 2rem;
+  color: #1E90FF;
+  text-shadow: 0 0 12px #1E90FF;
+  text-align: center;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* ===== TABLA ===== */
 .carrito-tabla {
   width: 100%;
   border-collapse: collapse;
   margin-top: 20px;
+  overflow-x: auto;
 }
 
-.carrito-tabla th, .carrito-tabla td {
-  padding: 10px;
+.carrito-tabla th {
+  color: #39FF14;
+  font-family: "Orbitron", sans-serif;
+  padding: 12px;
+  font-size: 1.1rem;
+  border-bottom: 2px solid rgba(57, 255, 20, 0.3);
+  text-shadow: 0 0 5px #39FF14;
+}
+
+.carrito-tabla td {
+  padding: 12px;
   text-align: center;
-  border-bottom: 1px solid #444;
+  border-bottom: 1px solid #1f1f1f;
+  font-size: 1rem;
+  color: #D3D3D3;
 }
 
+.carrito-tabla tr:hover {
+  background-color: rgba(30, 144, 255, 0.15);
+  transition: background 0.3s ease;
+}
+
+/* ===== BOTÓN ELIMINAR ===== */
 .eliminar-boton {
-  background-color: #e74c3c;
-  color: white;
-  border: none;
-  padding: 6px 10px;
-  border-radius: 5px;
+  background: transparent;
+  border: 2px solid #e74c3c;
+  color: #e74c3c;
+  padding: 6px 12px;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: bold;
+  font-family: "Roboto", sans-serif;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
 }
 
+.eliminar-boton:hover {
+  background-color: #e74c3c;
+  color: #000;
+  box-shadow: 0 0 12px #e74c3c;
+  transform: scale(1.08);
+}
+
+/* ===== TOTALES ===== */
 .carrito-totales {
-  margin-top: 20px;
+  margin-top: 30px;
   text-align: right;
-  font-size: 18px;
+  font-size: 1.25rem;
+  color: #39FF14;
+  font-family: "Orbitron", sans-serif;
+  text-shadow: 0 0 8px #39FF14;
+}
+
+.carrito-totales span {
+  color: #1E90FF;
+  text-shadow: 0 0 8px #1E90FF;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .carrito-container {
+    padding: 20px;
+  }
+
+  .carrito-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .carrito-tabla th, .carrito-tabla td {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .carrito-totales {
+    font-size: 1rem;
+    text-align: center;
+  }
 }

@@ -1,86 +1,132 @@
+/* 🎮 LEVEL-UP GAMER STYLE GUIDE */
+/* 🎨 Paleta de colores principal */
 :root {
-  --azul-claro: #39FF14;
-  --verde-claro: #1E90FF;
-  --gris-fondo: #0000;
-  --texto: #1a1a1a;
+  --fondo-principal: #000000;
+  --azul-electrico: #1E90FF;
+  --verde-neon: #39FF14;
+  --texto-principal: #FFFFFF;
+  --texto-secundario: #D3D3D3;
+  --fondo-secundario: #0a0a0a;
 }
 
+/* ===== RESETEO GENERAL ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body, html {
   margin: 0;
   padding: 0;
   width: 100%;
-  font-family: "Poppins", sans-serif;
-  background-color: var(--gris-fondo);
-  color: var(--texto);
+  font-family: "Roboto", sans-serif;
+  background-color: var(--fondo-principal);
+  color: var(--texto-principal);
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
-
+/* ===== HERO SECTION ===== */
 .hero {
-  background: linear-gradient(135deg, var(--azul-claro), var(--verde-claro));
-  color: white;
+  background: radial-gradient(circle at center, rgba(30, 144, 255, 0.2), rgba(0, 0, 0, 0.95));
   text-align: center;
   padding: 120px 20px;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 80vh;
+  position: relative;
+  color: var(--texto-principal);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(30, 144, 255, 0.15), rgba(57, 255, 20, 0.15));
+  opacity: 0.3;
+  z-index: 0;
 }
 
 .overlay {
-  background: rgba(0, 0, 0, 0.35);
+  position: relative;
+  background: rgba(0, 0, 0, 0.65);
+  border: 2px solid var(--verde-neon);
+  box-shadow: 0 0 20px var(--verde-neon);
   padding: 80px 40px;
   border-radius: 25px;
   max-width: 1000px;
   width: 90%;
+  z-index: 1;
 }
 
 .hero h1 {
+  font-family: "Orbitron", sans-serif;
   font-size: clamp(2.5rem, 5vw, 4rem);
-  margin-bottom: 20px;
-  letter-spacing: 1px;
+  color: var(--azul-electrico);
+  text-shadow: 0 0 15px var(--azul-electrico);
+  margin-bottom: 25px;
+  letter-spacing: 2px;
 }
 
 .hero p {
   font-size: clamp(1rem, 2vw, 1.3rem);
-  margin-bottom: 40px;
+  color: var(--texto-secundario);
+  margin-bottom: 45px;
   max-width: 700px;
   margin-inline: auto;
+  line-height: 1.6;
 }
 
+/* ===== CTA BUTTON ===== */
 .cta {
-  background-color: white;
-  color: var(--azul-claro);
-  border: none;
+  background-color: transparent;
+  border: 2px solid var(--verde-neon);
+  color: var(--verde-neon);
   padding: 14px 36px;
   border-radius: 40px;
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  transition: all 0.35s ease;
+  text-transform: uppercase;
 }
 
 .cta:hover {
-  background-color: var(--verde-claro);
-  color: white;
-  transform: scale(1.05);
+  background-color: var(--verde-neon);
+  color: #000;
+  box-shadow: 0 0 25px var(--verde-neon);
+  transform: scale(1.1);
 }
 
-
+/* ===== FEATURES SECTION ===== */
 .features {
   text-align: center;
-  padding: 80px 5%;
+  padding: 100px 5%;
   max-width: 1400px;
   margin: 0 auto;
 }
 
 .features h2 {
-  color: var(--azul-claro);
-  font-size: 2.2rem;
-  margin-bottom: 50px;
+  font-family: "Orbitron", sans-serif;
+  color: var(--azul-electrico);
+  font-size: 2.4rem;
+  margin-bottom: 60px;
+  text-shadow: 0 0 10px var(--azul-electrico);
 }
 
+.features p {
+  color: var(--texto-secundario);
+  font-size: 1rem;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+/* ===== PRODUCTOS ===== */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -89,50 +135,100 @@ body, html {
 }
 
 .product-card {
-  background: white;
+  background: var(--fondo-secundario);
+  border: 2px solid transparent;
+  border-image: linear-gradient(45deg, var(--azul-electrico), var(--verde-neon)) 1;
   border-radius: 20px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 15px rgba(30, 144, 255, 0.25);
   padding: 25px;
   width: 100%;
   max-width: 350px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-12px);
+  box-shadow: 0 0 30px rgba(57, 255, 20, 0.45);
 }
 
 .product-card img {
   width: 100%;
-  height: auto;
   border-radius: 12px;
 }
 
 .product-card h3 {
-  color: var(--verde-claro);
+  color: var(--verde-neon);
   margin-top: 20px;
   font-size: 1.4rem;
+  font-family: "Orbitron", sans-serif;
+  text-shadow: 0 0 8px var(--verde-neon);
 }
 
-
-.footer {
-  background: var(--azul-claro);
-  color: rgb(255, 255, 255);
-  text-align: center;
-  padding: 20px 10px;
-  margin-top: 80px;
+.product-card p {
+  color: var(--texto-secundario);
+  margin: 10px 0 20px;
   font-size: 0.95rem;
 }
 
+.product-card button {
+  background: transparent;
+  border: 2px solid var(--azul-electrico);
+  color: var(--azul-electrico);
+  padding: 10px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
 
-@media (min-width: 1600px) {
+.product-card button:hover {
+  background: var(--azul-electrico);
+  color: #000;
+  box-shadow: 0 0 15px var(--azul-electrico);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--fondo-secundario);
+  color: var(--texto-secundario);
+  text-align: center;
+  padding: 30px 10px;
+  margin-top: 100px;
+  font-size: 0.95rem;
+  border-top: 2px solid var(--azul-electrico);
+  box-shadow: 0 -5px 20px rgba(30, 144, 255, 0.15);
+}
+
+.footer a {
+  color: var(--azul-electrico);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: var(--verde-neon);
+  text-shadow: 0 0 8px var(--verde-neon);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
   .hero {
-    min-height: 90vh;
-    padding: 160px 20px;
+    padding: 80px 20px;
   }
 
   .overlay {
-    padding: 100px 60px;
+    padding: 50px 25px;
+  }
+
+  .features h2 {
+    font-size: 1.8rem;
+  }
+
+  .product-card {
+    padding: 20px;
+  }
+
+  .footer {
+    font-size: 0.85rem;
   }
 }

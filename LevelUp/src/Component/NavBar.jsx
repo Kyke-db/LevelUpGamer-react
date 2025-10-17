@@ -1,30 +1,24 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useCarrito } from "../Context/CarritoContext"; 
+import { useCarrito } from "../Context/CarritoContext";
+import { useUsuario } from "../Context/useUsuario"; // 👈 Importamos el nuevo contexto
 import "./NavbarStyles.css";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [logueado, setLogueado] = useState(false);
-  const { carrito } = useCarrito(); 
+  const { carrito } = useCarrito();
+  const { usuario, cerrarSesion } = useUsuario(); // 👈 Usamos el contexto
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
-    setLogueado(!!usuarioActivo);
-  }, []);
-
-  const cerrarSesion = () => {
-    localStorage.removeItem("usuarioActivo");
-    setLogueado(false);
-    navigate("/login");
-  };
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const closeMenu = () => setMenuOpen(false);
 
-  
   const cantidadCarrito = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+
+  const handleLogout = () => {
+    cerrarSesion(); // 👈 limpia contexto y localStorage
+    navigate("/login");
+  };
 
   return (
     <nav className="navbar">
@@ -32,10 +26,14 @@ const Navbar = () => {
         <div className="navbar-logo">LEVEL-UP GAMER</div>
 
         <div className={`navbar-links ${menuOpen ? "active" : ""}`}>
-          <Link to="/" onClick={closeMenu}>HOME</Link>
-          <Link to="/Productos" onClick={closeMenu}>PRODUCTOS</Link>
+          <Link to="/" onClick={closeMenu}>
+            HOME
+          </Link>
+          <Link to="/Productos" onClick={closeMenu}>
+            PRODUCTOS
+          </Link>
 
-          {logueado && (
+          {usuario && (
             <button
               className="carrito-btn"
               onClick={() => navigate("/Carrito")}
@@ -47,10 +45,12 @@ const Navbar = () => {
             </button>
           )}
 
-          {!logueado ? (
-            <Link to="/Login" onClick={closeMenu}>LOGIN</Link>
+          {!usuario ? (
+            <Link to="/Login" onClick={closeMenu}>
+              LOGIN
+            </Link>
           ) : (
-            <button className="logout-btn" onClick={cerrarSesion}>
+            <button className="logout-btn" onClick={handleLogout}>
               CERRAR SESIÓN
             </button>
           )}
