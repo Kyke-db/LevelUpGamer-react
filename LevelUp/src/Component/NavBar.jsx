@@ -1,29 +1,23 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCarrito } from "../Context/CarritoContext"; 
+import { useAuth } from "../Context/AuthContext";
 import "./NavbarStyles.css";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [logueado, setLogueado] = useState(false);
+  const { user, logout } = useAuth();
   const { carrito } = useCarrito(); 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
-    setLogueado(!!usuarioActivo);
-  }, []);
-
   const cerrarSesion = () => {
-    localStorage.removeItem("usuarioActivo");
-    setLogueado(false);
+    logout();
     navigate("/login");
   };
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const closeMenu = () => setMenuOpen(false);
 
-  
   const cantidadCarrito = carrito.reduce((acc, item) => acc + item.cantidad, 0);
 
   return (
@@ -35,19 +29,22 @@ const Navbar = () => {
           <Link to="/" onClick={closeMenu}>HOME</Link>
           <Link to="/Productos" onClick={closeMenu}>PRODUCTOS</Link>
 
-          {logueado && (
-            <button
-              className="carrito-btn"
-              onClick={() => navigate("/Carrito")}
-            >
-              🛒
-              {cantidadCarrito > 0 && (
-                <span className="carrito-count">{cantidadCarrito}</span>
-              )}
-            </button>
+          {user && (
+            <>
+              <Link to="/Perfil" onClick={closeMenu}>PERFIL</Link>
+              <button
+                className="carrito-btn"
+                onClick={() => navigate("/Carrito")}
+              >
+                🛒
+                {cantidadCarrito > 0 && (
+                  <span className="carrito-count">{cantidadCarrito}</span>
+                )}
+              </button>
+            </>  
           )}
 
-          {!logueado ? (
+          {!user ? (
             <Link to="/Login" onClick={closeMenu}>LOGIN</Link>
           ) : (
             <button className="logout-btn" onClick={cerrarSesion}>
