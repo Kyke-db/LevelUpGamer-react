@@ -2,8 +2,8 @@
 .navbar {
   width: 100%;
   height: 70px;
-  background-color: #000000; /* Fondo negro gamer */
-  color: #FFFFFF;
+  background-color: var(--color-bg); /* Fondo principal */
+  color: var(--color-text);
   position: fixed;
   top: 0;
   left: 0;
@@ -15,7 +15,7 @@
 }
 
 .navbar:hover {
-  box-shadow: 0 0 15px rgba(57, 255, 20, 0.4); /* Resplandor verde al pasar */
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.12); /* Resplandor suave al pasar */
 }
 
 .navbar-container {
@@ -33,7 +33,7 @@
   font-family: 'Orbitron', sans-serif;
   font-size: 1.6rem;
   font-weight: bold;
-  color: #1E90FF; /* Azul eléctrico */
+  color: var(--color-primary); /* Azul eléctrico */
   text-decoration: none;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -41,8 +41,8 @@
 }
 
 .navbar-logo:hover {
-  color: #39FF14; /* Verde neón */
-  text-shadow: 0 0 10px #39FF14;
+  color: var(--color-accent); /* Verde neón */
+  text-shadow: 0 0 10px var(--color-accent);
 }
 
 /* ENLACES */
@@ -54,7 +54,7 @@
 }
 
 .navbar-links a {
-  color: #FFFFFF;
+  color: var(--color-text);
   text-decoration: none;
   font-family: 'Roboto', sans-serif;
   font-weight: 500;
@@ -64,7 +64,7 @@
 }
 
 .navbar-links a:hover {
-  color: #39FF14; /* Verde neón */
+  color: var(--color-accent); /* Verde neón */
   transform: scale(1.08);
   text-shadow: 0 0 8px #1E90FF;
 }
@@ -85,7 +85,7 @@
 .bar {
   height: 3px;
   width: 26px;
-  background: #39FF14;
+  background: var(--color-accent);
   border-radius: 5px;
   box-shadow: 0 0 5px #39FF14;
 }
@@ -98,7 +98,7 @@
     left: 0;
     width: 100%;
     flex-direction: column;
-    background-color: #000000;
+    background-color: var(--color-bg);
     overflow: hidden;
     max-height: 0;
     opacity: 0;
@@ -130,8 +130,8 @@ body {
   margin: 0;
   padding-top: 70px;
   box-sizing: border-box;
-  background-color: #000000;
-  color: #D3D3D3; /* Texto gris claro */
+  background-color: var(--color-bg);
+  color: var(--color-text); /* Texto gris claro */
   font-family: 'Roboto', sans-serif;
 }
 
@@ -144,7 +144,7 @@ body {
   position: relative;
   background: none;
   border: none;
-  color: #1E90FF;
+  color: var(--color-primary);
   font-size: 22px;
   cursor: pointer;
   margin-right: 15px;
@@ -153,8 +153,8 @@ body {
 
 .carrito-btn:hover {
   transform: scale(1.2);
-  color: #39FF14;
-  text-shadow: 0 0 10px #39FF14;
+  color: var(--color-accent);
+  text-shadow: 0 0 10px var(--color-accent);
 }
 
 /* CONTADOR DE CARRITO */
@@ -162,11 +162,11 @@ body {
   position: absolute;
   top: -8px;
   right: -10px;
-  background-color: #39FF14;
+  background-color: var(--color-accent);
   color: #000;
   border-radius: 50%;
   padding: 2px 7px;
   font-size: 12px;
   font-weight: bold;
-  box-shadow: 0 0 6px #39FF14;
+  box-shadow: 0 0 6px var(--color-accent);
 }

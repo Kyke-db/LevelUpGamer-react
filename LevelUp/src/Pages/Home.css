@@ -1,5 +1,4 @@
-/* 🎮 LEVEL-UP GAMER STYLE GUIDE */
-/* 🎨 Paleta de colores principal */
+
 :root {
   --fondo-principal: #000000;
   --azul-electrico: #1E90FF;
@@ -9,7 +8,7 @@
   --fondo-secundario: #0a0a0a;
 }
 
-/* ===== RESETEO GENERAL ===== */
+
 *,
 *::before,
 *::after {
@@ -27,7 +26,6 @@ body, html {
   scroll-behavior: smooth;
 }
 
-/* ===== HERO SECTION ===== */
 .hero {
   background: radial-gradient(circle at center, rgba(30, 144, 255, 0.2), rgba(0, 0, 0, 0.95));
   text-align: center;
@@ -80,7 +78,6 @@ body, html {
   line-height: 1.6;
 }
 
-/* ===== CTA BUTTON ===== */
 .cta {
   background-color: transparent;
   border: 2px solid var(--verde-neon);
@@ -102,7 +99,6 @@ body, html {
   transform: scale(1.1);
 }
 
-/* ===== FEATURES SECTION ===== */
 .features {
   text-align: center;
   padding: 100px 5%;
@@ -126,7 +122,6 @@ body, html {
   line-height: 1.7;
 }
 
-/* ===== PRODUCTOS ===== */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -187,7 +182,6 @@ body, html {
   box-shadow: 0 0 15px var(--azul-electrico);
 }
 
-/* ===== FOOTER ===== */
 .footer {
   background: var(--fondo-secundario);
   color: var(--texto-secundario);
@@ -210,7 +204,7 @@ body, html {
   text-shadow: 0 0 8px var(--verde-neon);
 }
 
-/* ===== RESPONSIVE ===== */
+
 @media (max-width: 768px) {
   .hero {
     padding: 80px 20px;

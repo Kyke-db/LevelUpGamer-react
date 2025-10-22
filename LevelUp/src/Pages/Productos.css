@@ -1,4 +1,4 @@
-/* 🎮 PRODUCTOS – ESTILO LEVEL-UP GAMER */
+
 :root {
   --fondo-principal: #000000;
   --azul-electrico: #1E90FF;
@@ -7,7 +7,6 @@
   --texto-secundario: #D3D3D3;
 }
 
-/* ===== CONTENEDOR GENERAL ===== */
 .productos-container {
   padding: 60px 20px;
   background: radial-gradient(circle at top, rgba(30, 144, 255, 0.15), #000000 80%);
@@ -28,7 +27,6 @@
   letter-spacing: 1px;
 }
 
-/* ===== FILTROS ===== */
 form label {
   color: var(--verde-neon);
   font-weight: 600;
@@ -52,7 +50,7 @@ form select:focus {
   box-shadow: 0 0 10px var(--verde-neon);
 }
 
-/* ===== GRID ===== */
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -68,7 +66,6 @@ form select:focus {
   justify-content: center;
 }
 
-/* ===== TARJETA PRODUCTO ===== */
 .producto-card {
   width: 100%;
   background-color: #0a0a0a;
@@ -92,7 +89,6 @@ form select:focus {
   border-bottom: 2px solid rgba(30, 144, 255, 0.3);
 }
 
-/* ===== DETALLES DEL PRODUCTO ===== */
 .producto-nombre {
   font-family: "Orbitron", sans-serif;
   font-size: 1.2rem;
@@ -109,7 +105,6 @@ form select:focus {
   margin-bottom: 15px;
 }
 
-/* ===== BOTÓN PRODUCTO ===== */
 .producto-boton {
   background-color: transparent;
   border: 2px solid var(--azul-electrico);
@@ -130,7 +125,6 @@ form select:focus {
   box-shadow: 0 0 15px var(--azul-electrico);
 }
 
-/* ===== DETALLE DE PRODUCTO ===== */
 .detalle-container {
   padding: 60px 20px;
   background-color: var(--fondo-principal);
@@ -202,7 +196,6 @@ form select:focus {
   box-shadow: 0 0 20px var(--verde-neon);
 }
 
-/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   .producto-card {
     max-width: 220px;
@@ -223,7 +216,6 @@ form select:focus {
 }
 
 
-/* 🎮 FILTRO LEVEL-UP GAMER */
 .filtro-container {
   display: flex;
   justify-content: center;
