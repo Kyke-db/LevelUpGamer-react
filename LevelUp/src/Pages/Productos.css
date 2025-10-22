@@ -1,4 +1,3 @@
-
 :root {
   --fondo-principal: #000000;
   --azul-electrico: #1E90FF;
@@ -50,7 +49,6 @@ form select:focus {
   box-shadow: 0 0 10px var(--verde-neon);
 }
 
-
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -82,11 +80,13 @@ form select:focus {
   box-shadow: 0 0 25px rgba(57, 255, 20, 0.4);
 }
 
+/* Imágenes ajustadas con aspect-ratio para proporción fija y object-fit cover */
 .producto-imagen {
   width: 100%;
-  height: 180px;
+  aspect-ratio: 4 / 3; /* Proporción 4:3, ajusta si tus imágenes tienen otra proporción */
   object-fit: cover;
   border-bottom: 2px solid rgba(30, 144, 255, 0.3);
+  border-radius: 0 0 16px 16px; /* Para que se vea más suave con el borde redondeado */
 }
 
 .producto-nombre {
@@ -144,9 +144,10 @@ form select:focus {
   padding: 25px;
 }
 
+/* Imagen detalle con aspecto fijo y ajuste */
 .detalle-imagen {
   width: 100%;
-  height: 300px;
+  aspect-ratio: 4 / 3; /* Igual proporción que producto para consistencia */
   object-fit: cover;
   border-radius: 10px;
   margin-bottom: 20px;
@@ -203,6 +204,13 @@ form select:focus {
   .detalle-card {
     max-width: 90%;
   }
+  /* Ajuste de imágenes en tablet y móviles para evitar altura fija */
+  .producto-imagen,
+  .detalle-imagen {
+    aspect-ratio: auto;
+    height: auto;
+    max-height: 250px;
+  }
 }
 
 @media (max-width: 576px) {
@@ -213,8 +221,14 @@ form select:focus {
   .producto-card {
     max-width: 90%;
   }
+  /* Ajuste final para móviles */
+  .producto-imagen,
+  .detalle-imagen {
+    aspect-ratio: auto;
+    height: auto;
+    max-height: 200px;
+  }
 }
-
 
 .filtro-container {
   display: flex;
