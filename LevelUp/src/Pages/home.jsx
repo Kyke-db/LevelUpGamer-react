@@ -42,6 +42,21 @@ function Home() {
         </div>
       </section>
 
+      <section className="location">
+        <h2>Encuéntranos</h2>
+        <p>Álvarez 2300-2354, Viña del Mar, Valparaíso — Ven a visitarnos</p>
+        <div className="map-container">
+          <iframe
+            title="Ubicación Level-Up Gamer"
+            src="https://maps.google.com/maps?q=-33.033446,-71.533109&z=17&output=embed"
+            allowFullScreen=""
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </section>
+
+
       <footer className="footer">
         <p>© 2025 LEVEL-UP GAMER - Todos los derechos reservados</p>
       </footer>
