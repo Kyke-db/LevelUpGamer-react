@@ -7,8 +7,14 @@ function Profile() {
   const { user, updateProfile, logout } = useAuth();
   const navigate = useNavigate();
 
+  //para los datos del perfil
   const [form, setForm] = useState({ nombre: '', correo: '', contrasenia: '' });
   const [saved, setSaved] = useState(false);
+
+  //para el sistema de puntos
+  const[codReferencial_input, setcodReferencial_input] = useState('');
+  const[mensajecanjeo, setmensajecanjeo] = useState(''); 
+
 
   useEffect(() => {
     if (user) {
@@ -36,7 +42,30 @@ function Profile() {
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   };
-  
+
+  const handlecanjecode = () => {
+    if(!codReferencial_input.trim()){
+      setmensajecanjeo('Escribe un codigo primero.');
+      return;
+    }
+    if(codReferencial_input === user.micoderefencial){
+      setmensajecanjeo('No puedes utilizar tu propio codigo.');
+      return;
+    }
+
+    const puntosganados = 50;
+    const puntosaniadidos = (user.levelPoints || 0) + puntosganados;
+
+    updateProfile({
+    ...user,
+    levelPoints: puntosaniadidos
+    });
+
+    setmensajecanjeo('Canje realizado, total de ${puntosaniadidos} levelPoints. ');
+    setcodReferencial_input('');
+    setTimeout(()=> setmensajecanjeo(''),3000);
+  };
+
   if (!user) {
     return <div>Cargando perfil...</div>;
   }
@@ -45,6 +74,30 @@ function Profile() {
     <div className="profile-background">
       <div className="profile-page"> 
         <h2>Perfil</h2>
+
+        <div className='container'>
+          <h3>levelPoints</h3>
+          <div className="levelup_info">
+            <p>Tus Puntos: <strong>{user.levelPoints || 0}</strong></p>
+            <p className="text_referencial">
+              Tu codigo referencial: <span className='code'>{user.micoderefencial}</span>
+            </p>
+          </div>
+        
+
+        <div className="section_canjee">
+          <label className="referencial_label">Tienes algun codigo?</label>
+          <div className="canjee_input">
+            <input 
+              placeholder='Ingrese el codigo'
+              value={codReferencial_input}
+              onChange={(e)=> setcodReferencial_input(e.target.value)}
+            />
+            <button type='button' onClick={handlecanjecode} className='btn_canjee'>Canjear</button>
+          </div>
+          {mensajecanjeo && <p className='msg_canjee'>{mensajecanjeo}</p>}
+        </div>
+      </div>
         
         <form onSubmit={handleSubmit}>
           <div>

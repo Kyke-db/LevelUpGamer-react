@@ -10,6 +10,12 @@ export const useAuth = () => {
     return context;
 }
 
+const genCodReferido = (nombre) => {
+  const base = (nombre && nombre.length >= 3) ? nombre.substring(0,3).toUpperCase():'USR';
+  const numero = Math.floor(100+Math.random()*900);
+  return `${base}${numero}`;
+};
+
 export function AuthProvider({ children }) {
   const normalize = (u) => {
     if (!u) return null;
@@ -18,7 +24,22 @@ export function AuthProvider({ children }) {
     const correo = u.correo || u.email || u.usuario || '';
     const contrasenia = u.contrasenia || u.password || u.pass || '';
     const descuento = Number(u.descuento) || 0;
-    return { ...u, nombre, correo, contrasenia, descuento };
+
+    //Para cuando iniciemos partamos con 0 puntos
+    const levelPoints = u.levelPoints !== undefined ? Number(u.levelPoints):0;
+
+    //si no tenemos un codigo de referido, creamos uno
+    const micoderefencial = u.micoderefencial || genCodReferido(nombre);
+
+    return{
+      ...u,
+      nombre,
+      correo,
+      contrasenia,
+      descuento,
+      levelPoints,
+      micoderefencial
+    };
   };
 
   const [user, setUser] = useState(() => {
