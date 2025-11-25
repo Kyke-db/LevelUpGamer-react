@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { useAuth } from "./AuthContext.jsx";
 
 
 const CarritoContext = createContext();
@@ -13,34 +14,39 @@ export const useCarrito = () => {
 };
 
 function CarritoProvider({ children }) {
+  const { user } = useAuth();
   const [carrito, setCarrito] = useState([]);
   const [usuario, setUsuario] = useState(null);
   const [descuento, setDescuento] = useState(0);
 
-
+  // Cuando cambie el usuario (login/logout/cambio), recargar o limpiar el carrito
   useEffect(() => {
-    const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
-    if (usuarioActivo) {
-      setUsuario(usuarioActivo);
-
+    if (user) {
+      setUsuario(user);
 
       const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-      const usuarioCompleto = usuarios.find(u => u.email === usuarioActivo.email);
+      // Intentar comparar por email o correo (normalizamos en AuthContext)
+      const userEmail = user.email || user.correo || user.usuario || '';
+      const usuarioCompleto = usuarios.find(u => (u.email === userEmail) || (u.correo === userEmail));
       setDescuento(usuarioCompleto?.descuento || 0);
 
-
-      const claveCarrito = `carrito_${usuarioActivo.email}`;
+      const claveCarrito = `carrito_${userEmail}`;
       const carritoGuardado = JSON.parse(localStorage.getItem(claveCarrito)) || [];
       setCarrito(carritoGuardado);
+    } else {
+      // No hay usuario: limpiar estado local del carrito
+      setUsuario(null);
+      setDescuento(0);
+      setCarrito([]);
     }
-  }, []);
+  }, [user]);
 
 
+  // Guardar carrito solo si hay usuario (evitar sobrescribir el carrito de otro usuario)
   useEffect(() => {
-    if (usuario) {
-      const claveCarrito = `carrito_${usuario.email}`;
-      localStorage.setItem(claveCarrito, JSON.stringify(carrito));
-    }
+    if (!usuario) return;
+    const claveCarrito = `carrito_${usuario.email || usuario.correo || usuario.usuario}`;
+    localStorage.setItem(claveCarrito, JSON.stringify(carrito));
   }, [carrito, usuario]);
 
 

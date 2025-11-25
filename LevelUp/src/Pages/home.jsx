@@ -48,7 +48,7 @@ function Home() {
         <div className="map-container">
           <iframe
             title="Ubicación Level-Up Gamer"
-            src="https://maps.google.com/maps?q=-33.033446,-71.533109&z=17&output=embed"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3344.865086985715!2d-71.53576438795994!3d-33.033684676181075!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9689de64d74fd4af%3A0x8004f381e9055a38!2sDuoc%20UC%20Vi%C3%B1a%20Del%20Mar!5e0!3m2!1ses-419!2scl!4v1764007832475!5m2!1ses-419!2scl"
             allowFullScreen=""
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
