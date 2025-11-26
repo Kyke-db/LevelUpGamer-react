@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import './Login.css';
 import { Link } from 'react-router-dom';
 
+const API_URL = "http://100.30.118.166:8080/api/v2/user";
+
 function Registro() {
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
@@ -9,43 +11,44 @@ function Registro() {
   const [confirmarPassword, setConfirmarPassword] = useState('');
   const [esMayor, setEsMayor] = useState(false); 
   const [mensaje, setMensaje] = useState('');
+  const [telefono, setTelefono] = useState('');
+  const [direccion, setDireccion] = useState('');
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-  
     if (!esMayor) {
       setMensaje(' Debes confirmar que eres mayor de 18 años para registrarte.');
       return;
     }
-
     if (password !== confirmarPassword) {
       setMensaje(' Las contraseñas no coinciden.');
       return;
     }
 
-    const esDuoc = email.toLowerCase().endsWith('@duocuc.cl');
-    const descuento = esDuoc ? 0.2 : 0;
-
-    const nuevoUsuario = {
-      nombre,
-      email,
-      password,
-      descuento
-    };
-
-    const usuariosGuardados = JSON.parse(localStorage.getItem('usuarios')) || [];
-    usuariosGuardados.push(nuevoUsuario);
-    localStorage.setItem('usuarios', JSON.stringify(usuariosGuardados));
-
-    setMensaje(` Registro exitoso${esDuoc ? ' (20% de descuento aplicado)' : ''}`);
-
-   
-    setNombre('');
-    setEmail('');
-    setPassword('');
-    setConfirmarPassword('');
-    setEsMayor(false);
+    try {
+      const res = await fetch(`${API_URL}/add?direccion=${encodeURIComponent(direccion)}&telefono=${encodeURIComponent(telefono)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre,
+          email,
+          password,
+          activo: true
+        })
+      });
+      if (!res.ok) throw new Error("Error al registrar usuario");
+      setMensaje('Registro exitoso');
+      setNombre('');
+      setEmail('');
+      setPassword('');
+      setConfirmarPassword('');
+      setEsMayor(false);
+      setTelefono('');
+      setDireccion('');
+    } catch (err) {
+      setMensaje('Error al registrar usuario');
+    }
   };
 
   return (
@@ -98,6 +101,24 @@ function Registro() {
           </div>
 
         
+          <div>
+            <label className='login-label'>Teléfono:</label>
+            <input
+              type="text"
+              className='login-input'
+              value={telefono}
+              onChange={(e) => setTelefono(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className='login-label'>Dirección:</label>
+            <input
+              type="text"
+              className='login-input'
+              value={direccion}
+              onChange={(e) => setDireccion(e.target.value)}
+            />
+          </div>
           <div className="checkbox-container">
             <input
               type="checkbox"

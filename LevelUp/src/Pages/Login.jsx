@@ -10,22 +10,24 @@ function Login() {
   const navigate = useNavigate();
   const { login } = useAuth(); 
 
-  const handleSubmit = (event) => {
+  const API_URL = "http://100.30.118.166:8080/api/v2/user";
+
+    const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const usuariosGuardados = JSON.parse(localStorage.getItem('usuarios')) || [];
-
-    const usuarioEncontrado = usuariosGuardados.find(
-      (u) => u.email === email && u.password === password
-    );
-
-    if (usuarioEncontrado) {
-      usuarioEncontrado.descuento = Number(usuarioEncontrado.descuento) || 0;
-      login(usuarioEncontrado); 
-      navigate('/Perfil'); 
-    } else {
-      setMensaje(' Correo o contraseña incorrectos.');
-    }
+      try {
+        const res = await fetch(`${API_URL}/loginINFO?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`);
+        if (!res.ok) throw new Error("Correo o contraseña incorrectos.");
+        const usuario = await res.json();
+        if (usuario && usuario.email) {
+          login(usuario); 
+          navigate('/Perfil'); 
+        } else {
+          setMensaje('Correo o contraseña incorrectos.');
+        }
+      } catch (err) {
+        setMensaje('Correo o contraseña incorrectos.');
+      }
   };
 
   return (

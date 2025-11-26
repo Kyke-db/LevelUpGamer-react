@@ -253,3 +253,38 @@ body, html {
     height: 260px;
   }
 }
+
+.contacto {
+  margin-top: 60px;
+  padding: 40px;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+.contacto h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.redes h3 {
+  margin-top: 20px;
+  font-size: 1.4rem;
+}
+
+.iconos-redes {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.iconos-redes a {
+  color: #00d4ff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.iconos-redes a:hover {
+  text-decoration: underline;
+}

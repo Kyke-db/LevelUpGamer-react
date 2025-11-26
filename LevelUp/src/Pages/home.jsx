@@ -1,9 +1,9 @@
 import React from "react";
 import "./Home.css";
-import { useNavigate } from "react-router-dom"; 
+import { useNavigate } from "react-router-dom";
 
 function Home() {
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   const irAProductos = () => {
     navigate("/productos");
@@ -56,6 +56,21 @@ function Home() {
         </div>
       </section>
 
+      {/* ---------------------- CONTACTO + REDES SOCIALES ---------------------- */}
+      <section className="contacto">
+        <h2>Contacto</h2>
+        <p><strong>📧 Email:</strong> contacto@levelupgamer.cl</p>
+        <p><strong>📞 Teléfono:</strong> +56 9 1234 5678</p>
+
+        <div className="redes">
+          <h3>Síguenos en nuestras redes</h3>
+          <div className="iconos-redes">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
+        </div>
+      </section>
 
       <footer className="footer">
         <p>© 2025 LEVEL-UP GAMER - Todos los derechos reservados</p>
